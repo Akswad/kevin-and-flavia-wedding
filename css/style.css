@@ -1330,3 +1330,29 @@ button:focus-visible {
     font-size: 14px;
     line-height: 1;
 }
+.footer-welcome {
+    text-align: center;
+    padding: 50px 15px 20px;
+    margin-top: 35px;
+    color: #FFFFFF;
+}
+
+.footer-welcome p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    margin-bottom: 5px;
+    color: #FFFFFF;
+}
+
+.footer-welcome h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    margin: 5px 0;
+    color: #FFFFFF;
+}
+
+.footer-welcome span {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+}
