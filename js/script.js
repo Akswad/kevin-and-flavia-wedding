@@ -12,147 +12,263 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let opened = false;
   let musicPlaying = false;
+  let petalTimer = null;
 
   // LOCK PAGE UNTIL INVITATION OPENS
   document.body.classList.add("locked");
+
+  // MUSIC BUTTON STATUS
+  function setMusicButton(isPlaying) {
+
+    musicPlaying = isPlaying;
+
+    if (!musicButton) return;
+
+    musicButton.innerHTML = isPlaying
+      ? "♫ <span>Music On</span>"
+      : "♫ <span>Music Off</span>";
+
+    musicButton.setAttribute("aria-pressed", String(isPlaying));
+  }
 
   // OPEN INVITATION
   function openInvitation() {
 
     if (opened) return;
+
     opened = true;
 
-    // Start envelope animation
-    envelope.classList.add("open");
+    if (envelope) {
+      envelope.classList.add("open");
+    }
 
-    waxSeal.disabled = true;
-    openButton.disabled = true;
-    openButton.innerHTML = "OPENING YOUR INVITATION...";
+    if (waxSeal) {
+      waxSeal.disabled = true;
+    }
 
-    // Try playing music without delaying the opening
-    music.play().then(function () {
-      musicPlaying = true;
-      musicButton.innerHTML = "♫ <span>Music On</span>";
-    }).catch(function () {
-      musicPlaying = false;
-      musicButton.innerHTML = "♫ <span>Music Off</span>";
-    });
+    if (openButton) {
+      openButton.disabled = true;
+      openButton.innerHTML = "<span>OPENING YOUR INVITATION...</span>";
+    }
 
-    // Show the main website after the envelope opens
-    setTimeout(function () {
-      opening.classList.add("hidden");
-      mainContent.classList.add("visible");
+    // Start music after visitor interaction
+    if (music) {
+
+      music.play()
+        .then(function () {
+          setMusicButton(true);
+        })
+        .catch(function () {
+          setMusicButton(false);
+        });
+
+    }
+
+    // Show main website
+    window.setTimeout(function () {
+
+      if (opening) {
+        opening.classList.add("hidden");
+      }
+
+      if (mainContent) {
+        mainContent.classList.add("visible");
+      }
+
       document.body.classList.remove("locked");
 
       startPetals();
+
     }, 1800);
   }
 
-  // BOTH THE SEAL AND BUTTON OPEN THE INVITATION
-  waxSeal.addEventListener("click", openInvitation);
-  openButton.addEventListener("click", openInvitation);
+  // OPEN WITH WAX SEAL OR BUTTON
+  if (waxSeal) {
+    waxSeal.addEventListener("click", openInvitation);
+  }
 
-  // MUSIC BUTTON
-  musicButton.addEventListener("click", function () {
+  if (openButton) {
+    openButton.addEventListener("click", openInvitation);
+  }
 
-    if (musicPlaying) {
-      music.pause();
-      musicPlaying = false;
-      musicButton.innerHTML = "♫ <span>Music Off</span>";
-    } else {
-      music.play().then(function () {
-        musicPlaying = true;
-        musicButton.innerHTML = "♫ <span>Music On</span>";
-      }).catch(function () {
-        musicButton.innerHTML = "♫ <span>Music Off</span>";
-      });
-    }
-  });
+  // MUSIC CONTROL
+  if (musicButton && music) {
+
+    musicButton.addEventListener("click", function () {
+
+      if (musicPlaying) {
+
+        music.pause();
+        setMusicButton(false);
+        return;
+
+      }
+
+      music.play()
+        .then(function () {
+          setMusicButton(true);
+        })
+        .catch(function () {
+          setMusicButton(false);
+        });
+
+    });
+
+    music.addEventListener("pause", function () {
+      setMusicButton(false);
+    });
+
+    music.addEventListener("play", function () {
+      setMusicButton(true);
+    });
+
+  }
 
   // COUNTDOWN
+  // Wedding: 28 December 2026, 4:00 PM IST
+
   const weddingDate = new Date(
     "2026-12-28T16:00:00+05:30"
   ).getTime();
 
+  const countdownIds = [
+    "days",
+    "hours",
+    "minutes",
+    "seconds"
+  ];
+
   function updateCountdown() {
 
-    const now = Date.now();
-    const remaining = Math.max(0, weddingDate - now);
+    const remaining = Math.max(
+      0,
+      weddingDate - Date.now()
+    );
 
-    const days = Math.floor(remaining / 86400000);
-    const hours = Math.floor((remaining % 86400000) / 3600000);
-    const minutes = Math.floor((remaining % 3600000) / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
+    const values = [
 
-    document.getElementById("days").textContent =
-      String(days).padStart(2, "0");
+      Math.floor(remaining / 86400000),
 
-    document.getElementById("hours").textContent =
-      String(hours).padStart(2, "0");
+      Math.floor(
+        (remaining % 86400000) / 3600000
+      ),
 
-    document.getElementById("minutes").textContent =
-      String(minutes).padStart(2, "0");
+      Math.floor(
+        (remaining % 3600000) / 60000
+      ),
 
-    document.getElementById("seconds").textContent =
-      String(seconds).padStart(2, "0");
-  }
+      Math.floor(
+        (remaining % 60000) / 1000
+      )
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+    ];
 
-  // SCROLL REVEAL
-  const observer = new IntersectionObserver(function (entries) {
+    countdownIds.forEach(function (id, index) {
 
-    entries.forEach(function (entry) {
+      const element = document.getElementById(id);
 
-      if (entry.isIntersecting) {
-        entry.target.classList.add("active");
-        observer.unobserve(entry.target);
+      if (element) {
+
+        element.textContent = String(
+          values[index]
+        ).padStart(index === 0 ? 2 : 2, "0");
+
       }
 
     });
+  }
 
-  }, {
-    threshold: 0.12
-  });
+  updateCountdown();
 
-  document.querySelectorAll(".reveal").forEach(function (element) {
-    observer.observe(element);
-  });
+  window.setInterval(updateCountdown, 1000);
+
+  // SCROLL REVEAL
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+      function (entries, currentObserver) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+            currentObserver.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    revealElements.forEach(function (element) {
+      observer.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(function (element) {
+      element.classList.add("active");
+    });
+
+  }
 
   // FALLING PETALS
-  let petalTimer = null;
-
   function createPetal() {
 
     const petal = document.createElement("span");
 
     petal.className = "petal";
-    petal.textContent = Math.random() > 0.5 ? "✿" : "❀";
+    petal.setAttribute("aria-hidden", "true");
 
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.fontSize = (12 + Math.random() * 12) + "px";
-    petal.style.opacity = 0.35 + Math.random() * 0.4;
-    petal.style.animationDuration = (7 + Math.random() * 5) + "s";
+    petal.textContent =
+      Math.random() > 0.5 ? "✿" : "❀";
+
+    petal.style.left =
+      Math.random() * 100 + "vw";
+
+    petal.style.fontSize =
+      (12 + Math.random() * 12) + "px";
+
+    petal.style.opacity =
+      0.3 + Math.random() * 0.35;
+
+    const duration = 7 + Math.random() * 5;
+
+    petal.style.animationDuration =
+      duration + "s";
 
     document.body.appendChild(petal);
 
-    setTimeout(function () {
+    window.setTimeout(function () {
       petal.remove();
-    }, 13000);
+    }, (duration + 1) * 1000);
+
   }
 
   function startPetals() {
 
-    if (window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches) {
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
       return;
     }
 
     if (petalTimer) return;
 
-    petalTimer = setInterval(createPetal, 1100);
+    petalTimer = window.setInterval(
+      createPetal,
+      1300
+    );
   }
 
 });

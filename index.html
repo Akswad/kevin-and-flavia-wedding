@@ -1,37 +1,34 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#35151f">
-
-  <title>Flavia & Kevin | Wedding Invitation</title>
+  <meta name="theme-color" content="#493653">
+  <meta name="description" content="Together, forever. Join us as we celebrate the wedding of Flavia and Kevin on 28 December 2026.">
+  <title>Flavia &amp; Kevin | Wedding Invitation</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 
-  <!-- WHATSAPP LINK PREVIEW -->
+  <!-- WhatsApp Preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Wedding of Flavia &amp; Kevin">
   <meta property="og:description" content="Together, Forever. Join us as we celebrate our wedding on 28 December 2026.">
-
   <meta property="og:image" content="https://kevin-and-flavia-wedding.onrender.com/assets/images/whatsapp-preview.jpeg">
-
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="The wedding invitation of Flavia and Kevin">
   <meta property="og:url" content="https://kevin-and-flavia-wedding.onrender.com/">
-
   <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
 
-  <!-- OPENING SCREEN -->
+  <!-- OPENING INVITATION -->
   <section class="opening" id="opening">
     <div class="opening-frame"></div>
 
@@ -46,7 +43,7 @@
 
         <div class="invitation-letter">
           <span class="letter-kicker">TOGETHER WITH THEIR FAMILIES</span>
-          <h2>Kevin <span>&</span> Flavia</h2>
+          <h2>Kevin <span>&amp;</span> Flavia</h2>
           <div class="letter-divider"></div>
           <p>28 DECEMBER 2026</p>
           <span class="letter-bottom">With love and blessings</span>
@@ -55,10 +52,12 @@
         <div class="env-flap"></div>
         <div class="env-front"></div>
 
-        <button class="wax-seal" id="waxSeal" type="button"
-          aria-label="Open invitation">
-          K <span>&</span> F
-        </button>
+       <button class="wax-seal" id="waxSeal" type="button"
+        aria-label="Open invitation">
+  <span class="seal-k">K</span>
+  <span class="seal-amp">&amp;</span>
+  <span class="seal-f">F</span>
+</button>
       </div>
 
       <button class="open-button" id="openButton" type="button">
@@ -73,8 +72,9 @@
   <!-- MAIN WEBSITE -->
   <main id="mainContent">
 
-    <nav class="navbar">
-      <a class="brand" href="#home">K <span>&</span> F</a>
+    <!-- NAVIGATION -->
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#home">K <span>&amp;</span> F</a>
 
       <div class="nav-links">
         <a href="#home">Home</a>
@@ -83,7 +83,7 @@
         <a href="#story">Story</a>
       </div>
 
-      <button class="music-button" id="musicButton" type="button">
+      <button class="music-button" id="musicButton" type="button" aria-pressed="false">
         ♫ <span>Music Off</span>
       </button>
     </nav>
@@ -98,7 +98,7 @@
         <span class="hero-ornament">✧</span>
 
         <h1>Kevin Leo Antony</h1>
-        <div class="hero-and">&</div>
+        <div class="hero-and">&amp;</div>
         <h1>Auxi Flavia</h1>
 
         <p class="hero-subtitle">Joyfully invite you to celebrate their</p>
@@ -123,61 +123,46 @@
       <span class="verse-reference">MARK 10:9</span>
     </section>
 
-    <!-- COUPLE -->
-    
-<!-- MEET THE COUPLE -->
-<section class="couple-section section-padding" id="couple">
+    <!-- MEET THE COUPLE -->
+    <section class="couple-section section-padding" id="couple">
 
-  <div class="section-heading reveal">
-    <span class="eyebrow">THE BEGINNING OF FOREVER</span>
-    <h2>Meet the Couple</h2>
-    <div class="gold-divider"></div>
-  </div>
+      <div class="section-heading reveal">
+        <span class="eyebrow">THE BEGINNING OF FOREVER</span>
+        <h2>Meet the Couple</h2>
+        <div class="gold-divider"></div>
+        <p>Two lives, one beautiful journey.</p>
+      </div>
 
-  <div class="couple-grid">
+      <div class="couple-grid">
 
-    <!-- BRIDE BOX -->
-    <article class="person reveal">
+        <!-- GROOM FIRST -->
+        <article class="person reveal">
+          <span class="person-label">THE GROOM</span>
+          <h3>Kevin Leo Antony</h3>
+          <p class="person-work">VFX Artist · Canada</p>
+          <div class="person-divider"></div>
+          <p class="person-parents">
+            SON OF
+            <strong>Mr. G. Michael Raj &amp; Mrs. J. Caroline</strong>
+          </p>
+        </article>
 
-      <span class="person-label">THE BRIDE</span>
+        <div class="couple-symbol reveal">&amp;</div>
 
-      <h3>Auxi Flavia</h3>
+        <!-- BRIDE SECOND -->
+        <article class="person reveal">
+          <span class="person-label">THE BRIDE</span>
+          <h3>Auxi Flavia</h3>
+          <p class="person-work">Banking Sector</p>
+          <div class="person-divider"></div>
+          <p class="person-parents">
+            DAUGHTER OF
+            <strong>Mr. Francis Thanaseelan &amp; Mrs. Ruby Rajam</strong>
+          </p>
+        </article>
 
-      <p class="person-work">Banking Sector</p>
-
-      <div class="person-divider"></div>
-
-      <p class="person-parents">
-        DAUGHTER OF
-        <strong>Mr. Francis Thanaseelan & Mrs. Ruby Rajam</strong>
-      </p>
-
-    </article>
-
-    <div class="couple-symbol reveal">&</div>
-
-    <!-- GROOM BOX -->
-    <article class="person reveal">
-
-      <span class="person-label">THE GROOM</span>
-
-      <h3>Kevin Leo Antony</h3>
-
-      <p class="person-work">VFX Artist · Canada</p>
-
-      <div class="person-divider"></div>
-
-      <p class="person-parents">
-        SON OF
-        <strong>Mr. G. Michael Raj & Mrs. J. Caroline</strong>
-      </p>
-
-    </article>
-
-  </div>
-
-</section>
-
+      </div>
+    </section>
 
     <!-- COUNTDOWN -->
     <section class="countdown-section">
@@ -196,8 +181,9 @@
       </div>
     </section>
 
-    <!-- EVENTS -->
+    <!-- WEDDING EVENTS -->
     <section class="events-section section-padding" id="events">
+
       <div class="section-heading reveal">
         <span class="eyebrow">SAVE THE DATE</span>
         <h2>Wedding Celebrations</h2>
@@ -205,10 +191,16 @@
         <p>Two special moments, one beautiful celebration.</p>
       </div>
 
+      <!-- CHURCH -->
       <article class="event-card reveal">
+
         <div class="event-photo">
-          <img src="assets/images/church.jpg" alt="Church of Resurrection"
+          <img
+            src="assets/images/church.jpg"
+            alt="Church of Resurrection"
+            loading="lazy"
             onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+
           <div class="photo-placeholder">Church Photo</div>
         </div>
 
@@ -216,18 +208,37 @@
           <span class="event-kicker">01 · THE SACRED CEREMONY</span>
           <h3>The Wedding Ceremony</h3>
           <div class="small-divider"></div>
+
           <p>28 December 2026</p>
           <p>4:00 PM – 5:30 PM</p>
+
           <p class="venue-name">Church of Resurrection (RC)</p>
-          <p class="venue-address">Church Rd, Ramanathapuram,<br>Coimbatore, Tamil Nadu 641045</p>
-          <a class="map-button" href="https://maps.app.goo.gl/trvNPTBxeDxvwdtW6?g_st=awb" target="_blank" rel="noopener">VIEW CHURCH LOCATION ↗</a>
+
+          <p class="venue-address">
+            Church Rd, Ramanathapuram,<br>
+            Coimbatore, Tamil Nadu 641045
+          </p>
+
+          <a
+            class="map-button"
+            href="https://maps.app.goo.gl/trvNPTBxeDxvwdtW6?g_st=awb"
+            target="_blank"
+            rel="noopener noreferrer">
+            VIEW CHURCH LOCATION ↗
+          </a>
         </div>
       </article>
 
+      <!-- RECEPTION -->
       <article class="event-card event-reverse reveal">
+
         <div class="event-photo">
-          <img src="assets/images/reception.jpg" alt="Reception venue"
+          <img
+            src="assets/images/reception.jpg"
+            alt="Wedding reception venue"
+            loading="lazy"
             onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+
           <div class="photo-placeholder">Reception Photo</div>
         </div>
 
@@ -235,90 +246,97 @@
           <span class="event-kicker">02 · THE CELEBRATION</span>
           <h3>The Wedding Reception</h3>
           <div class="small-divider"></div>
+
           <p>28 December 2026</p>
           <p>6:00 PM – 9:30 PM</p>
+
           <p class="venue-name">The Banyan Meadows</p>
           <p class="venue-address">Ramanathapuram,<br>Coimbatore</p>
-          <a class="map-button" href="https://maps.app.goo.gl/DpBrw4f94hQEA9sq8?g_st=awb" target="_blank" rel="noopener">VIEW RECEPTION LOCATION ↗</a>
+
+          <a
+            class="map-button"
+            href="https://maps.app.goo.gl/DpBrw4f94hQEA9sq8?g_st=awb"
+            target="_blank"
+            rel="noopener noreferrer">
+            VIEW RECEPTION LOCATION ↗
+          </a>
         </div>
       </article>
+
     </section>
 
-    <!-- STORY -->
     <!-- OUR STORY -->
-<section class="story-section section-padding" id="story">
+    <section class="story-section section-padding" id="story">
 
-  <div class="story-photo reveal">
-    <img
-      src="assets/images/story-couple.jpeg"
-      alt="A beautiful illustration of the couple">
-  </div>
+      <div class="story-photo reveal">
+        <img
+          src="assets/images/story-couple.jpeg"
+          alt="An illustration of Kevin and Flavia"
+          loading="lazy">
+      </div>
 
-  <div class="story-content reveal">
-    <span class="eyebrow">A JOURNEY OF LOVE</span>
+      <div class="story-content reveal">
+        <span class="eyebrow">A JOURNEY OF LOVE</span>
+        <h2>Our Story</h2>
+        <div class="gold-divider left-divider"></div>
 
-    <h2>Our Story</h2>
+        <p>
+          Two lives, two journeys, and one beautiful beginning.
+          With faith, love and the blessings of our families,
+          we look forward to a lifetime together.
+        </p>
 
-    <div class="gold-divider left-divider"></div>
+        <span class="story-script">Together, forever.</span>
+      </div>
 
-    <p>
-      Two lives, two journeys, and one beautiful beginning.
-      With faith, love and the blessings of our families,
-      we look forward to a lifetime together.
-    </p>
+    </section>
 
-    <span class="story-script">Together, forever.</span>
-  </div>
+    <!-- PREMIUM CLOSING -->
+    <section class="closing-section" aria-label="A note from Kevin and Flavia">
 
-</section>
-   <!-- PREMIUM CLOSING SECTION -->
-<footer class="closing-section">
+      <div class="closing-top-ornament">✧ ❀ ✧</div>
 
-    <div class="closing-top-ornament">✧ ❀ ✧</div>
+      <p class="eyebrow">WITH LOVE &amp; GRATITUDE</p>
 
-    <p class="eyebrow">WITH LOVE & GRATITUDE</p>
-
-    <p class="closing-intro">
+      <p class="closing-intro">
         TWO HEARTS · ONE BEAUTIFUL JOURNEY
-    </p>
+      </p>
 
-    <h2 class="closing-names">
+      <h2 class="closing-names">
         <span class="name">Kevin</span>
         <span class="ampersand">&amp;</span>
         <span class="name">Flavia</span>
-    </h2>
+      </h2>
 
-    <div class="closing-divider">
+      <div class="closing-divider">
         <span>✧</span>
-    </div>
+      </div>
 
-    <p class="closing-date">28 · 12 · 2026</p>
+      <p class="closing-date">28 · 12 · 2026</p>
 
-    <p class="closing-quote">
+      <p class="closing-quote">
         "And so, our forever begins..."
-    </p>
+      </p>
 
-    <p class="closing-message">
+      <p class="closing-message">
         With hearts full of love and gratitude,
         we invite you to be part of our beautiful beginning.
-    </p>
+      </p>
 
-    <div class="closing-blessing">
-        May our journey be filled with faith, 
+      <p class="closing-blessing">
+        May our journey be filled with faith,
         endless love and countless blessings.
-    </div>
+      </p>
 
-    <div class="closing-bottom-ornament">❦</div>
+      <div class="closing-bottom-ornament">❦</div>
 
-    <p class="footer-line">
-        MADE WITH LOVE · 2026
-    </p>
+    </section>
 
-</footer>
   </main>
 
+  <!-- WEDDING MUSIC -->
   <audio id="weddingMusic" loop preload="none">
-    <source src="assets/audio/wedding-music.mp4" type="audio/mpeg">
+    <source src="assets/audio/wedding-music.mp4" type="audio/mp4">
   </audio>
 
 </body>
